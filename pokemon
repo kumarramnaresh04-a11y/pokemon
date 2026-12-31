@@ -5,7 +5,7 @@
     <title>Pokémon World</title>
 
     <style>
-        body {
+        body 
             background-color: #fff3b0;
             font-family: Arial;
             text-align: center;
