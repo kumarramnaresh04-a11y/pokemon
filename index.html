@@ -1,4 +1,5 @@
 
+<!DOCTYPE html>
 <html>
 <head>
     <title>Pokémon World</title>
@@ -6,98 +7,108 @@
     <style>
         body {
             background-color: #fff3b0;
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 20px;
+            font-family: Arial;
             text-align: center;
+            padding: 20px;
         }
 
         h1 {
             color: #e63946;
-            font-size: 40px;
+            font-size: 38px;
         }
 
-        .intro {
-            font-size: 18px;
-            color: #333;
-        }
-
-        .pokemon {
-            background-color: white;
-            border-radius: 15px;
-            padding: 20px;
-            margin: 20px auto;
-            max-width: 350px;
-            box-shadow: 0 4px 10px #999;
-        }
-
-        .pokemon img {
-            width: 180px;
-        }
-
-        h2 {
-            color: #2563eb;
-        }
-
-        button {
-            background-color: #e63946;
-            color: white;
-            border: none;
-            padding: 12px 25px;
+        #search {
+            padding: 12px;
+            width: 250px;
+            border: 2px solid #e63946;
             border-radius: 20px;
-            cursor: pointer;
             font-size: 16px;
         }
 
-        footer {
-            margin-top: 30px;
-            color: #555;
+        .pokemon {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            border-radius: 15px;
+            max-width: 300px;
+            box-shadow: 0 4px 10px #aaa;
+        }
+
+        .pokemon img {
+            width: 150px;
+        }
+
+        .pokemon h2 {
+            color: #2563eb;
+        }
+
+        .hidden {
+            display: none;
         }
     </style>
 </head>
 
 <body>
 
-    <h1>⚡ Welcome to Pokémon World ⚡</h1>
+    <h1>⚡ Pokémon World ⚡</h1>
 
-    <p class="intro">
-        Discover your favourite Pokémon!
-        Explore their powers and abilities.
-    </p>
+    <p>Search your favourite Pokémon!</p>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Search Pokémon..."
+        onkeyup="searchPokemon()"
+    >
 
     <div class="pokemon">
         <h2>Pikachu ⚡</h2>
-
-        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png"
-        alt="Pikachu">
-
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png">
         <p>Type: Electric</p>
-        <p>Pikachu is a cute electric Pokémon.</p>
     </div>
 
     <div class="pokemon">
         <h2>Charmander 🔥</h2>
-
-        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png"
-        alt="Charmander">
-
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png">
         <p>Type: Fire</p>
-        <p>Charmander has a flame on its tail.</p>
     </div>
 
     <div class="pokemon">
         <h2>Squirtle 💧</h2>
-
-        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png"
-        alt="Squirtle">
-
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png">
         <p>Type: Water</p>
-        <p>Squirtle is a water-type Pokémon.</p>
     </div>
 
-    <footer>
-        <p>Made with ❤️ by a Pokémon Fan</p>
-    </footer>
+    <div class="pokemon">
+        <h2>Bulbasaur 🌿</h2>
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png">
+        <p>Type: Grass / Poison</p>
+    </div>
+
+    <script>
+        function searchPokemon() {
+
+            let input = document
+                .getElementById("search")
+                .value.toLowerCase();
+
+            let cards = document
+                .getElementsByClassName("pokemon");
+
+            for (let i = 0; i < cards.length; i++) {
+
+                let name = cards[i]
+                    .getElementsByTagName("h2")[0]
+                    .innerText.toLowerCase();
+
+                if (name.includes(input)) {
+                    cards[i].classList.remove("hidden");
+                } else {
+                    cards[i].classList.add("hidden");
+                }
+            }
+        }
+    </script>
 
 </body>
 </html>
